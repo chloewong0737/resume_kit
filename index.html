@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cheung Wing Kin, Kit — HR & Data Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --orange:  #FB9833;
+    --cream:   #FCEFEF;
+    --teal:    #1B768E;
+    --navy:    #012538;
+    --slate:   #4D555B;
+    --ink:     #012538;
+    --muted:   #4D555B;
+    --off:     #FCEFEF;
+    --rule:    #d0dce2;
+    --bg:      #f7f4f0;
+    --card:    #FFFFFF;
+    --accent:  #FB9833;
+    --accent2: #1B768E;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+
+  /* Scroll bar */
+  .scroll-bar { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, var(--orange), var(--teal)); z-index: 9999; width: 0; transition: width .1s; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; width: 100%; background: rgba(1,37,56,.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(27,118,142,.25); z-index: 100; padding: .9rem 2rem; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--cream); letter-spacing: .02em; }
+  .nav-logo em { color: var(--orange); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: rgba(252,239,239,.7); text-decoration: none; font-size: .85rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; transition: color .2s; }
+  .nav-links a:hover { color: var(--orange); }
+
+  /* HERO */
+  .hero { padding: 8rem 2rem 5rem; max-width: 860px; margin: 0 auto; }
+  .avail-tag { display: inline-flex; align-items: center; gap: .5rem; background: rgba(27,118,142,.12); border: 1px solid rgba(27,118,142,.3); color: var(--teal); border-radius: 99px; padding: .3rem .9rem; font-size: .78rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .avail-dot { width: 7px; height: 7px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 0 3px rgba(34,197,94,.25); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 3px rgba(34,197,94,.25)} 50%{box-shadow:0 0 0 6px rgba(34,197,94,.1)} }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem,5vw,3.6rem); line-height: 1.12; color: var(--navy); margin-bottom: .6rem; }
+  .hero h1 em { color: var(--orange); font-style: italic; }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); font-weight: 400; margin-bottom: 1.5rem; }
+  .hero-story { max-width: 640px; color: var(--slate); font-size: .97rem; margin-bottom: 2rem; }
+  .hero-story p + p { margin-top: .85rem; }
+  .cta-row { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .btn { position: relative; overflow: hidden; padding: .7rem 1.6rem; border-radius: 8px; font-size: .9rem; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .4rem; transition: transform .15s, box-shadow .15s; border: none; }
+  .btn-primary { background: linear-gradient(135deg, var(--orange), #e8872a); color: #fff; box-shadow: 0 4px 14px rgba(251,152,51,.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(251,152,51,.5); }
+  .btn-secondary { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn-secondary:hover { background: rgba(27,118,142,.08); transform: translateY(-2px); }
+  .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.35); transform: scale(0); animation: ripple .6s linear; pointer-events: none; }
+  @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .stat { background: var(--card); border-radius: 12px; padding: 1.2rem 1rem; text-align: center; border: 1px solid var(--rule); box-shadow: 0 2px 10px rgba(1,37,56,.05); }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 600; color: var(--orange); display: block; }
+  .stat-label { font-size: .77rem; color: var(--muted); font-weight: 500; letter-spacing: .03em; text-transform: uppercase; margin-top: .2rem; }
+
+  /* QUOTE */
+  .quote-wrap { background: var(--navy); padding: 3.5rem 2rem; }
+  .quote-inner { max-width: 700px; margin: 0 auto; border-top: 4px solid var(--orange); border-radius: 0 0 14px 14px; padding: 2rem 2.5rem; background: rgba(27,118,142,.1); }
+  .quote-inner blockquote { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; color: var(--cream); line-height: 1.6; }
+  .quote-inner blockquote mark { background: rgba(251,152,51,.25); color: var(--orange); padding: 0 .2rem; border-radius: 3px; font-style: normal; }
+  .quote-attr { margin-top: 1rem; font-size: .85rem; color: rgba(252,239,239,.55); font-weight: 500; }
+
+  /* SECTIONS */
+  section { padding: 5rem 0; }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+  .section-label { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--teal); margin-bottom: .5rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--navy); margin-bottom: 2.5rem; }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: 118px 1fr; gap: 0 1.5rem; }
+  .tl-date { text-align: right; padding-top: 1.4rem; }
+  .tl-date-text { font-size: .78rem; color: var(--muted); font-weight: 600; letter-spacing: .03em; line-height: 1.4; }
+  .tl-date-city { font-size: .72rem; color: var(--muted); opacity: .6; margin-top: .2rem; }
+  .tl-line { display: flex; flex-direction: column; align-items: center; padding-top: 1.55rem; gap: 0; }
+  .tl-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--teal); flex-shrink: 0; position: relative; z-index: 1; }
+  .tl-dot.current { background: var(--orange); box-shadow: 0 0 0 4px rgba(251,152,51,.2); }
+  .tl-connector { flex: 1; width: 2px; background: var(--rule); margin: 4px 0; min-height: 20px; }
+  .exp-card { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; margin-bottom: 1.2rem; border: 1px solid var(--rule); box-shadow: 0 2px 12px rgba(1,37,56,.05); transition: transform .2s, box-shadow .2s; }
+  .exp-card.current { background: linear-gradient(135deg, rgba(251,152,51,.06), rgba(27,118,142,.06)); border-color: rgba(251,152,51,.25); }
+  .exp-card:hover { box-shadow: 0 6px 24px rgba(1,37,56,.1); }
+  .exp-company { font-family: 'Playfair Display', serif; font-style: italic; font-size: .95rem; color: var(--muted); margin-bottom: .2rem; }
+  .exp-role { font-weight: 700; font-size: 1.05rem; color: var(--navy); margin-bottom: .5rem; }
+  .exp-meta { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: .85rem; }
+  .pill { background: rgba(27,118,142,.1); color: var(--teal); border-radius: 99px; padding: .2rem .75rem; font-size: .74rem; font-weight: 600; letter-spacing: .03em; }
+  .pill-orange { background: rgba(251,152,51,.12); color: #c47820; }
+  .exp-card ul { padding-left: 1.1rem; color: var(--slate); font-size: .9rem; }
+  .exp-card ul li { margin-bottom: .35rem; }
+
+  /* EDUCATION */
+  .edu-card { background: var(--card); border-radius: 10px; padding: 1.4rem 1.5rem; border: 1px solid var(--rule); box-shadow: 0 2px 10px rgba(1,37,56,.04); margin-bottom: 1rem; display: flex; gap: 1.2rem; align-items: flex-start; }
+  .edu-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .edu-degree { font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: .15rem; }
+  .edu-inst { font-family: 'Playfair Display', serif; font-style: italic; color: var(--muted); font-size: .92rem; margin-bottom: .35rem; }
+  .edu-meta { font-size: .8rem; color: var(--muted); margin-bottom: .5rem; }
+  .edu-bullets { font-size: .85rem; color: var(--slate); padding-left: 1.1rem; }
+  .edu-bullets li { margin-bottom: .25rem; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .skills-card { background: var(--card); border-radius: 10px; padding: 1.4rem; border: 1px solid var(--rule); }
+  .skills-card-title { font-weight: 700; color: var(--navy); font-size: .9rem; letter-spacing: .02em; margin-bottom: 1rem; }
+  .skill-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+  .skill-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .skill-name { font-size: .88rem; font-weight: 500; color: var(--ink); flex: 1; }
+  .skill-tip { font-size: .72rem; color: var(--muted); }
+  .lang-row { display: flex; justify-content: space-between; align-items: center; padding: .45rem 0; border-bottom: 1px solid var(--rule); }
+  .lang-row:last-child { border-bottom: none; }
+  .lang-name { font-size: .9rem; font-weight: 500; color: var(--navy); }
+  .lang-pill { border-radius: 99px; padding: .2rem .8rem; font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+  .lang-native { background: rgba(1,37,56,.1); color: var(--navy); }
+  .lang-proficient { background: rgba(27,118,142,.12); color: var(--teal); }
+  .hr-tags { background: var(--card); border-radius: 10px; padding: 1.4rem; border: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  .tag-cloud { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+  .tag { border-radius: 99px; padding: .25rem .85rem; font-size: .78rem; font-weight: 600; }
+  .tag-teal { background: rgba(27,118,142,.12); color: var(--teal); }
+  .tag-orange { background: rgba(251,152,51,.12); color: #b5701a; }
+  .tag-slate { background: rgba(77,85,91,.1); color: var(--slate); }
+  .cert-card { background: var(--card); border-radius: 10px; padding: 1.3rem 1.5rem; border: 1px solid var(--rule); border-left: 4px solid var(--teal); margin-bottom: .8rem; }
+  .cert-issuer { font-size: .8rem; color: var(--muted); font-weight: 600; letter-spacing: .03em; text-transform: uppercase; margin-bottom: .25rem; }
+  .cert-name { font-weight: 700; color: var(--navy); margin-bottom: .6rem; font-size: .97rem; }
+
+  /* CONTACT */
+  .contact-section { background: var(--navy); padding: 5rem 0; }
+  .contact-card { background: rgba(27,118,142,.15); border-radius: 16px; border: 1px solid rgba(27,118,142,.3); padding: 3rem 2rem; max-width: 560px; margin: 0 auto; text-align: center; }
+  .contact-card h2 { font-family: 'Playfair Display', serif; color: var(--cream); font-size: 2rem; margin-bottom: .5rem; }
+  .contact-card p { color: rgba(252,239,239,.6); margin-bottom: 2rem; font-size: .95rem; }
+  .contact-links { display: flex; flex-direction: column; gap: .8rem; }
+  .contact-link { display: flex; align-items: center; justify-content: center; gap: .7rem; padding: .85rem 1.5rem; border-radius: 8px; font-size: .93rem; font-weight: 500; text-decoration: none; transition: all .2s; }
+  .contact-link-dark { background: rgba(252,239,239,.1); color: var(--cream); border: 1px solid rgba(252,239,239,.15); }
+  .contact-link-dark:hover { background: rgba(252,239,239,.18); }
+  .contact-link-orange { background: linear-gradient(135deg, var(--orange), #e8872a); color: #fff; box-shadow: 0 4px 14px rgba(251,152,51,.35); }
+  .contact-link-orange:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(251,152,51,.5); }
+
+  footer { background: var(--navy); border-top: 1px solid rgba(27,118,142,.2); padding: 1.5rem 2rem; text-align: center; font-size: .8rem; color: rgba(252,239,239,.35); }
+
+  /* REVEAL */
+  .reveal, .reveal-left, .reveal-right { opacity: 0; transform: translateY(24px); transition: opacity .55s ease, transform .55s ease; }
+  .reveal-left { transform: translateX(-24px); }
+  .reveal-right { transform: translateX(24px); }
+  .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: none; }
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .timeline { grid-template-columns: 80px 1fr; gap: 0 1rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+  @media(max-width:640px){
+    .stats { gap: .6rem; }
+    .stat-num { font-size: 1.5rem; }
+    nav { padding: .7rem 1rem; }
+    .nav-links { gap: 1rem; }
+    .timeline { display: block; }
+    .tl-date { text-align: left; margin-bottom: .3rem; display: flex; gap: .7rem; align-items: center; }
+    .tl-line { display: none; }
+    .exp-card { border-left: 3px solid var(--teal); border-radius: 0 10px 10px 0; }
+    .exp-card.current { border-left-color: var(--orange); }
+    section { padding: 3.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-bar" id="scrollBar"></div>
+
+<nav>
+  <div class="nav-logo">Cheung <em>Wing Kin</em></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="about">
+  <div class="avail-tag reveal"><span class="avail-dot"></span>Open to Opportunities</div>
+  <h1 class="reveal">Cheung <em>Wing Kin,</em><br/>Kit</h1>
+  <p class="hero-sub reveal">HR Analytics · Data-Driven People Strategy · Business Operations</p>
+  <div class="hero-story reveal">
+    <p>I believe the best HR decisions aren't made by gut feeling — they're made with data. With a foundation in <strong>Human Resources Management</strong> and hands-on experience spanning retail operations, map analytics, and service delivery, I sit at the intersection of people and technology.</p>
+    <p>From writing <strong>Python automation scripts</strong> to building Tableau dashboards, I bring a rare combination of quantitative rigour and human-centred thinking. Whether it's optimising inventory through trend analysis or improving service delivery pipelines, I translate data into decisions that <strong>move teams and organisations forward</strong>.</p>
+  </div>
+  <div class="cta-row reveal">
+    <a href="mailto:a1572610915@gmail.com" class="btn btn-primary">✉ Get in Touch</a>
+    <a href="#experience" class="btn btn-secondary">View Experience ↓</a>
+  </div>
+  <div class="stats reveal">
+    <div class="stat"><span class="stat-num">4</span><span class="stat-label">Internships & Roles</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-label">Years of Experience</span></div>
+    <div class="stat"><span class="stat-num">6+</span><span class="stat-label">Technical Tools</span></div>
+  </div>
+</div>
+
+<!-- QUOTE -->
+<div class="quote-wrap">
+  <div class="quote-inner reveal">
+    <blockquote>"<mark>What gets measured, gets managed.</mark> The most important decisions about people — hiring, development, engagement — deserve the same <mark>rigour we apply to any business problem.</mark>"</blockquote>
+    <p class="quote-attr">— Peter Drucker, Management Consultant & Author</p>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label reveal">Career</p>
+    <h2 class="section-title reveal">Work Experience</h2>
+    <div class="timeline">
+
+      <!-- MT Muji -->
+      <div class="tl-date reveal">
+        <div class="tl-date-text">Jul 2025<br/>Mar 2026</div>
+        <div class="tl-date-city">Hong Kong</div>
+      </div>
+      <div>
+        <div class="tl-line"><div class="tl-dot current"></div><div class="tl-connector"></div></div>
+      </div>
+      <div></div>
+      <div class="exp-card current reveal">
+        <div class="exp-company">Muji Hong Kong Co., Ltd</div>
+        <div class="exp-role">Management Trainee — Retail Operation</div>
+        <div class="exp-meta"><span class="pill">Operations</span><span class="pill pill-orange">Current Role</span></div>
+        <ul>
+          <li>Assisted inventory management by analysing stock levels, turnover rates, and sales trends to optimise product availability.</li>
+          <li>Gathered customer feedback and promoted products to understand and align with customer needs.</li>
+          <li>Collaborated with team members to achieve sales targets and maintain store standards through data-driven strategies.</li>
+        </ul>
+      </div>
+
+      <!-- Uber -->
+      <div class="tl-date reveal">
+        <div class="tl-date-text">Jul – Aug<br/>2023</div>
+        <div class="tl-date-city">Hong Kong</div>
+      </div>
+      <div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      </div>
+      <div></div>
+      <div class="exp-card reveal">
+        <div class="exp-company">Uber Technologies Inc Co., Ltd</div>
+        <div class="exp-role">Map Fixing — Full-time Internship</div>
+        <div class="exp-meta"><span class="pill">Data Analytics</span><span class="pill">Internship</span></div>
+        <ul>
+          <li>Analysed and processed user-reported map feedback from drivers and riders to identify and resolve data inaccuracies.</li>
+          <li>Ensured accuracy and reliability of map data supporting Uber's global navigation system.</li>
+          <li>Improved geocoding accuracy by validating and refining address-to-coordinate conversion processes.</li>
+        </ul>
+      </div>
+
+      <!-- China Mobile -->
+      <div class="tl-date reveal">
+        <div class="tl-date-text">Jun – Aug<br/>2022</div>
+        <div class="tl-date-city">Hong Kong</div>
+      </div>
+      <div>
+        <div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div>
+      </div>
+      <div></div>
+      <div class="exp-card reveal">
+        <div class="exp-company">China Mobile International Co., Ltd</div>
+        <div class="exp-role">Delivery and Service — Full-time Internship</div>
+        <div class="exp-meta"><span class="pill">Python Automation</span><span class="pill">Internship</span></div>
+        <ul>
+          <li>Monitored and evaluated the effectiveness of systems and methodologies in service delivery.</li>
+          <li>Developed Python scripts to automate data processing and performance tracking.</li>
+          <li>Analysed service delivery performance to identify areas for continuous improvement.</li>
+        </ul>
+      </div>
+
+      <!-- GDC -->
+      <div class="tl-date reveal">
+        <div class="tl-date-text">May – Jun<br/>2022</div>
+        <div class="tl-date-city">Hong Kong</div>
+      </div>
+      <div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+      </div>
+      <div></div>
+      <div class="exp-card reveal">
+        <div class="exp-company">GDC Technology Limited Co., Ltd</div>
+        <div class="exp-role">Marketing Assistant — Part-time</div>
+        <div class="exp-meta"><span class="pill">Marketing</span><span class="pill">Data Insights</span></div>
+        <ul>
+          <li>Collected and interpreted customer feedback and competitive data to inform strategy.</li>
+          <li>Developed charts, graphs, and slide decks to communicate insights effectively to stakeholders.</li>
+          <li>Maintained databases and supported data-driven decision-making processes.</li>
+        </ul>
+      </div>
+
+    </div><!-- end timeline -->
+  </div>
+</section>
+
+<!-- EDUCATION & ACTIVITIES -->
+<section style="background:var(--cream); padding: 5rem 0;">
+  <div class="container">
+    <p class="section-label reveal">Background</p>
+    <h2 class="section-title reveal">Education & Activities</h2>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-degree">Bachelor of Business Administration — Human Resources Management</div>
+        <div class="edu-inst">City University of Hong Kong</div>
+        <div class="edu-meta">Sep 2021 – Jun 2025 · Hong Kong</div>
+        <ul class="edu-bullets">
+          <li>Coursework: Performance & Compensation Management, HR Analytics, Employment Law</li>
+          <li>Business Statistics, Data-Driven Decision Making, Business Programming (Python)</li>
+          <li>Strategic Management — Achieved A+ grade</li>
+        </ul>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🌏</div>
+      <div>
+        <div class="edu-degree">Cultural and Language Immersion Scheme (CALIS)</div>
+        <div class="edu-inst">The University of Adelaide</div>
+        <div class="edu-meta">Jun – Jul 2024 · Australia</div>
+        <ul class="edu-bullets">
+          <li>Communicated in English across diverse real-life situations, building cross-cultural confidence.</li>
+          <li>Applied language learning and intercultural communication strategies in a multicultural environment.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label reveal">Capabilities</p>
+    <h2 class="section-title reveal">Skills & Expertise</h2>
+
+    <div class="skills-grid">
+      <div class="skills-card reveal-left">
+        <div class="skills-card-title">⚙ Technical Tools</div>
+        <div class="skill-row"><span class="skill-icon">🐍</span><span class="skill-name">Python</span><span class="skill-tip">Automation, scripting & data processing</span></div>
+        <div class="skill-row"><span class="skill-icon">🗄</span><span class="skill-name">SQL</span><span class="skill-tip">Data querying and manipulation</span></div>
+        <div class="skill-row"><span class="skill-icon">📊</span><span class="skill-name">Tableau</span><span class="skill-tip">Interactive dashboards & visualisations</span></div>
+        <div class="skill-row"><span class="skill-icon">📈</span><span class="skill-name">Excel / Google Sheets</span><span class="skill-tip">Data modelling, analysis & reporting</span></div>
+        <div class="skill-row"><span class="skill-icon">📉</span><span class="skill-name">SPSS</span><span class="skill-tip">Statistical analysis for HR research</span></div>
+        <div class="skill-row"><span class="skill-icon">💼</span><span class="skill-name">MS Office</span><span class="skill-tip">Word, PowerPoint, productivity tools</span></div>
+      </div>
+      <div class="skills-card reveal-right">
+        <div class="skills-card-title">🌐 Languages</div>
+        <div class="lang-row"><span class="lang-name">Cantonese</span><span class="lang-pill lang-native">Native</span></div>
+        <div class="lang-row"><span class="lang-name">Mandarin</span><span class="lang-pill lang-native">Native</span></div>
+        <div class="lang-row"><span class="lang-name">English</span><span class="lang-pill lang-proficient">Proficient</span></div>
+      </div>
+    </div>
+
+    <div class="hr-tags reveal">
+      <div class="skills-card-title">🧩 HR & Domain Specialisations</div>
+      <div class="tag-cloud">
+        <span class="tag tag-teal">HR Analytics</span>
+        <span class="tag tag-teal">People Strategy</span>
+        <span class="tag tag-teal">Talent Management</span>
+        <span class="tag tag-orange">Data-Driven Decision Making</span>
+        <span class="tag tag-orange">Performance Management</span>
+        <span class="tag tag-orange">Compensation & Benefits</span>
+        <span class="tag tag-slate">Employment Law</span>
+        <span class="tag tag-slate">Strategic Management</span>
+        <span class="tag tag-slate">Business Statistics</span>
+        <span class="tag tag-slate">Vibe Coding</span>
+      </div>
+    </div>
+
+    <p class="section-label reveal" style="margin-top:2rem;">Certifications</p>
+    <div class="cert-card reveal">
+      <div class="cert-issuer">University of California, Irvine</div>
+      <div class="cert-name">Human Resources Analytics</div>
+      <div class="tag-cloud">
+        <span class="tag tag-teal">HR Analytics</span>
+        <span class="tag tag-teal">Employee Life Cycle</span>
+        <span class="tag tag-orange">Strategic HR Planning</span>
+        <span class="tag tag-slate">Data-Driven HR</span>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="border-left-color: var(--orange);">
+      <div class="cert-issuer">Google</div>
+      <div class="cert-name">Foundations: Data, Data, Everywhere</div>
+      <div class="tag-cloud">
+        <span class="tag tag-teal">SQL</span>
+        <span class="tag tag-teal">Tableau</span>
+        <span class="tag tag-orange">Excel / Google Sheets</span>
+        <span class="tag tag-slate">Data Modelling</span>
+        <span class="tag tag-slate">Visualisation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-card reveal">
+      <h2>Let's Connect</h2>
+      <p>Open to HR, analytics, and operations roles in Hong Kong and beyond. Reach out anytime.</p>
+      <div class="contact-links">
+        <a href="mailto:a1572610915@gmail.com" class="contact-link contact-link-orange">✉ a1572610915@gmail.com</a>
+        <a href="tel:+85293395730" class="contact-link contact-link-dark">📞 (852) 9339 5730</a>
+        <a href="#" class="contact-link contact-link-dark">📍 Hong Kong</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>© 2025 Cheung Wing Kin, Kit · Built with care</footer>
+
+<script>
+// Scroll progress
+window.addEventListener('scroll',()=>{
+  const pct=window.scrollY/(document.body.scrollHeight-window.innerHeight)*100;
+  document.getElementById('scrollBar').style.width=Math.min(pct,100)+'%';
+});
+
+// Reveal on scroll
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:.08});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// Stat counters
+const statObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    const num=e.target.querySelector('.stat-num');
+    if(num&&!num.dataset.animated){
+      num.dataset.animated='1';
+      const orig=num.textContent.trim();
+      const n=parseInt(orig);
+      if(isNaN(n)) return;
+      let s=0; const step=Math.ceil(n/30);
+      const t=setInterval(()=>{ s=Math.min(s+step,n); num.textContent=s+(orig.includes('+')?'+':''); if(s>=n)clearInterval(t); },40);
+    }
+  });
+},{threshold:.5});
+document.querySelectorAll('.stat').forEach(s=>statObs.observe(s));
+
+// Ripple
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click',e=>{
+    const r=document.createElement('span'); r.className='ripple';
+    const rect=btn.getBoundingClientRect(), size=Math.max(rect.width,rect.height);
+    r.style.cssText=`width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+    btn.appendChild(r); setTimeout(()=>r.remove(),600);
+  });
+});
+
+// Card tilt
+document.querySelectorAll('.exp-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const rect=card.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width-.5, y=(e.clientY-rect.top)/rect.height-.5;
+    card.style.transform=`perspective(600px) rotateY(${x*5}deg) rotateX(${-y*4}deg) translateY(-2px)`;
+  });
+  card.addEventListener('mouseleave',()=>{ card.style.transform=''; });
+});
+</script>
+</body>
+</html>
